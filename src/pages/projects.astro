@@ -16,6 +16,17 @@ const projects = [
   { img: '/images/project-general-2.jpeg', title: 'Interior Renovation', location: 'NYC', category: 'renovations' },
   { img: '/images/project-general-3.jpeg', title: 'Interior Renovation', location: 'NYC', category: 'renovations' },
 ];
+
+const videos = [
+  { url: 'https://video.wixstatic.com/video/33e4d9_71ca0cb07ff8422981578a34bb9cd9d3/720p/mp4/file.mp4', title: 'Renovation Walkthrough', category: 'renovations' },
+  { url: 'https://video.wixstatic.com/video/33e4d9_983088e0d0c5469db7d7f7129b925153/1080p/mp4/file.mp4', title: 'Project Progress', category: 'renovations' },
+  { url: 'https://video.wixstatic.com/video/33e4d9_af5271a06e8445a082f8044c063bb174/1080p/mp4/file.mp4', title: 'Full Renovation Tour', category: 'renovations' },
+  { url: 'https://video.wixstatic.com/video/33e4d9_a3dbfe6e124f4415bd64b323513eea42/1080p/mp4/file.mp4', title: 'Kitchen Remodel Progress', category: 'kitchens' },
+  { url: 'https://video.wixstatic.com/video/33e4d9_a01f033be9c84031b15e5ee54c2c056a/1080p/mp4/file.mp4', title: 'Bathroom Renovation', category: 'bathrooms' },
+  { url: 'https://video.wixstatic.com/video/33e4d9_8f4d19d9efd64a649544722f4a742632/720p/mp4/file.mp4', title: 'Renovation in Progress', category: 'renovations' },
+  { url: 'https://video.wixstatic.com/video/33e4d9_8feb3d57be294aa2b5e9b629d07bcbd9/1080p/mp4/file.mp4', title: 'Apartment Transformation', category: 'renovations' },
+  { url: 'https://video.wixstatic.com/video/33e4d9_d0a4e2e3406b4a64b4c9eb03e4b8ff8a/1080p/mp4/file.mp4', title: 'Project Showcase', category: 'renovations' },
+];
 ---
 
 <BaseLayout title="Projects" description="Browse our portfolio of 600+ completed kitchen remodels, bathroom renovations, and full apartment gut renovations across NYC.">
@@ -31,9 +42,9 @@ const projects = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Filter Tabs -->
       <div class="flex flex-wrap justify-center gap-3 mb-12">
-        {['All', 'Kitchens', 'Bathrooms', 'Full Renovations'].map((tab, i) => (
+        {['All', 'Kitchens', 'Bathrooms', 'Full Renovations', 'Videos'].map((tab, i) => (
           <button
-            data-filter={i === 0 ? 'all' : tab.toLowerCase().replace(' ', '-')}
+            data-filter={i === 0 ? 'all' : i === 4 ? 'videos' : tab.toLowerCase().replace(' ', '-')}
             class:list={[
               "filter-btn px-6 py-2.5 rounded-full text-sm font-semibold uppercase tracking-wider transition-all duration-200",
               i === 0
@@ -46,7 +57,7 @@ const projects = [
         ))}
       </div>
 
-      <!-- Masonry Grid -->
+      <!-- Photo + Video Grid -->
       <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map(project => (
           <div class="project-item group relative rounded-xl overflow-hidden aspect-[4/3]" data-category={project.category}>
@@ -55,6 +66,34 @@ const projects = [
             <div class="absolute bottom-0 left-0 right-0 p-5 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
               <p class="text-brand-primary text-xs font-semibold uppercase tracking-widest mb-1">{project.location}</p>
               <h3 class="text-white font-heading text-lg">{project.title}</h3>
+            </div>
+          </div>
+        ))}
+
+        {videos.map(video => (
+          <div class="project-item group relative rounded-xl overflow-hidden aspect-[4/3] bg-dark" data-category={`${video.category} videos`}>
+            <video
+              src={video.url}
+              class="w-full h-full object-cover"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              loading="lazy"
+            ></video>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent"></div>
+            <!-- Play button overlay -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="video-play-btn w-16 h-16 rounded-full bg-brand-primary/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-5">
+              <div class="flex items-center gap-2 mb-1">
+                <svg class="w-3 h-3 text-brand-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <p class="text-brand-primary text-xs font-semibold uppercase tracking-widest">Video</p>
+              </div>
+              <h3 class="text-white font-heading text-lg">{video.title}</h3>
             </div>
           </div>
         ))}
@@ -69,7 +108,7 @@ const projects = [
   <!-- CTA -->
   <section class="relative py-20 overflow-hidden">
     <div class="absolute inset-0">
-      <img src="/images/hero-background.webp" alt="" class="w-full h-full object-cover" />
+      <img src="/images/hero-central-park.png" alt="" class="w-full h-full object-cover" />
       <div class="absolute inset-0 bg-dark/85"></div>
     </div>
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -83,6 +122,7 @@ const projects = [
 </BaseLayout>
 
 <script>
+  // Filter functionality
   const filterBtns = document.querySelectorAll('.filter-btn');
   const items = document.querySelectorAll('.project-item');
 
@@ -98,13 +138,34 @@ const projects = [
       btn.classList.add('bg-brand-primary', 'text-white');
 
       items.forEach(item => {
-        const cat = item.getAttribute('data-category');
-        if (filter === 'all' || cat === filter?.replace('full-', '')) {
+        const cat = item.getAttribute('data-category') || '';
+        if (filter === 'all') {
           (item as HTMLElement).style.display = '';
+        } else if (filter === 'videos') {
+          (item as HTMLElement).style.display = cat.includes('videos') ? '' : 'none';
+        } else if (filter === 'full-renovations') {
+          (item as HTMLElement).style.display = cat.includes('renovations') ? '' : 'none';
         } else {
-          (item as HTMLElement).style.display = 'none';
+          (item as HTMLElement).style.display = cat.includes(filter!) ? '' : 'none';
         }
       });
+    });
+  });
+
+  // Video play/pause on click
+  document.querySelectorAll('.project-item video').forEach(video => {
+    const container = video.closest('.project-item');
+    const playBtn = container?.querySelector('.video-play-btn');
+
+    container?.addEventListener('click', () => {
+      const v = video as HTMLVideoElement;
+      if (v.paused) {
+        v.play();
+        if (playBtn) (playBtn as HTMLElement).style.opacity = '0';
+      } else {
+        v.pause();
+        if (playBtn) (playBtn as HTMLElement).style.opacity = '1';
+      }
     });
   });
 </script>
