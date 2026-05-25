@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import StatBar from '../components/StatBar.astro';
+---
+
+<BaseLayout title="About Us" description="Learn about AK Design & Builders Inc — a family-owned NYC general contractor with 30+ years of experience and 600+ completed renovations.">
+  <Hero
+    title="NYC's Trusted Renovation Team"
+    subtitle="Family-owned, fully licensed, and dedicated to exceptional craftsmanship since 2000."
+    image="/images/project-rector-place-renovation.jpeg"
+    compact
+  />
+
+  <!-- Our Story -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-brand-primary text-sm font-semibold uppercase tracking-widest mb-3">Our Story</p>
+          <h2 class="font-heading text-3xl md:text-4xl text-dark mb-6">Professional & Reliable</h2>
+          <div class="space-y-4 text-graphite leading-relaxed">
+            <p>With over 30 years of experience, AK Design & Builders Inc has been recognized as one of the most dependable construction companies in New York and New Jersey. We are a family-owned business, fully licensed, fully insured, and bonded.</p>
+            <p>We have completed over 600 full apartment renovations throughout the city, including over 100 commercial project spaces. Our portfolio includes major interior renovations of complete 30-unit buildings in Williamsburg to high-end bathroom and kitchen remodels all over NYC.</p>
+            <p>We treat every job as if it was being done in our own house. We take pride in not cutting corners and taking every measure possible to ensure the longevity of our work.</p>
+          </div>
+        </div>
+        <div class="relative">
+          <img src="/images/project-kitchen-upper-east-side.jpeg" alt="Kitchen renovation with exposed brick" class="rounded-xl shadow-xl w-full object-cover aspect-[4/3]" />
+          <div class="absolute -bottom-6 -left-6 bg-brand-primary text-white p-6 rounded-xl shadow-lg hidden lg:block">
+            <div class="font-heading text-3xl">30+</div>
+            <div class="text-sm uppercase tracking-wider opacity-90">Years of Excellence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StatBar />
+
+  <!-- Our Process -->
+  <section class="py-20 bg-light-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <p class="text-brand-primary text-sm font-semibold uppercase tracking-widest mb-3">How We Work</p>
+        <h2 class="font-heading text-3xl md:text-4xl text-dark">Our Process</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        {[
+          { step: '01', title: 'Consultation', desc: 'We meet at your space, discuss your vision, review blueprints or 3D designs, and provide a detailed free estimate within 24 hours.' },
+          { step: '02', title: 'Design & Plan', desc: 'Our team works with your designer or ours to finalize plans. We secure all necessary DOB permits and coordinate the project timeline.' },
+          { step: '03', title: 'Build', desc: 'Our in-house tradesmen and project managers execute the work with precision. We keep you updated throughout the entire process.' },
+          { step: '04', title: 'Final Walkthrough', desc: 'We do a thorough walkthrough together. Every detail is checked. Your 2-year warranty on all installed materials begins.' },
+        ].map(item => (
+          <div class="text-center fade-in-up">
+            <div class="text-brand-primary font-heading text-5xl opacity-30 mb-4">{item.step}</div>
+            <h3 class="font-heading text-xl text-dark mb-3">{item.title}</h3>
+            <p class="text-graphite text-sm leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <p class="text-brand-primary text-sm font-semibold uppercase tracking-widest mb-3">Our Credentials</p>
+        <h2 class="font-heading text-3xl md:text-4xl text-dark">Licensed & Certified</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[
+          { title: 'NYC Licensed', desc: 'NYC Home Improvement License #2114600-DCA. Fully authorized for residential and commercial renovation work throughout New York City.', icon: '<svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>' },
+          { title: 'EPA Lead Safe', desc: 'Certified EPA Lead Safe Renovator. We follow all federal and state regulations for safe renovation practices, especially in pre-1978 buildings.', icon: '<svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' },
+          { title: 'Fully Insured & Bonded', desc: 'Complete liability insurance and surety bonding for your protection. We also carry workers\' compensation coverage for our entire team.', icon: '<svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>' },
+        ].map(item => (
+          <div class="card-accent bg-light-bg rounded-xl p-8 text-center fade-in-up">
+            <div class="w-14 h-14 rounded-full bg-brand-primary/10 flex items-center justify-center mx-auto mb-5">
+              <Fragment set:html={item.icon} />
+            </div>
+            <h3 class="font-heading text-xl text-dark mb-3">{item.title}</h3>
+            <p class="text-graphite text-sm leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative py-20 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/project-upper-west-side-renovation.jpeg" alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-dark/85"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-heading text-3xl md:text-4xl text-white mb-4">Let's Discuss Your Project</h2>
+      <p class="text-gray-300 text-lg mb-8">Contact us today for a free consultation and estimate.</p>
+      <a href="/contact" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">
+        Get Your Free Estimate
+      </a>
+    </div>
+  </section>
+</BaseLayout>
